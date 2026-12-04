@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DbEmulatorConfig>
+  <Channel Name="IoT_Influx_to_DuckDB" Mode="InfluxToRdbBridge" BindAddress="127.0.0.1" Port="18086" SourceDialect="InfluxDb" TargetDialect="DuckDb" BackendProfileName="Analytics_DuckDB" PresetName="IoT_Telemetry" AccessArch="Auto" />
+</DbEmulatorConfig>

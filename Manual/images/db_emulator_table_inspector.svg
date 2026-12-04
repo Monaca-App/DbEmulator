@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" width="980" height="590">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #475569; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="590" fill="#eef2f6"/>
+  <rect x="14" y="12" width="952" height="566" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title Bar -->
+  <path d="M22,12 H958 A8,8 0 0 1 966,20 V44 H14 V20 A8,8 0 0 1 22,12 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="44" x2="966" y2="44" stroke="#cbd5e1"/>
+  <text x="28" y="32" class="f title">仮想テーブルデータ監視・ライブ編集 (VirtualTableInspectorForm) — MES_PG_Mock</text>
+  <text x="944" y="32" class="f lbl">✕</text>
+
+  <!-- Toolbar -->
+  <rect x="15" y="45" width="950" height="36" fill="#f8fafc"/>
+  <line x1="14" y1="81" x2="966" y2="81" stroke="#cbd5e1"/>
+  <rect x="24" y="51" width="128" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="34" y="67" class="f btn" style="fill:#1d4ed8;">📦 プリセット初期化</text>
+  <rect x="160" y="51" width="76" height="24" rx="4" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="172" y="67" class="f btn" style="fill:#15803d;">＋ 行追加</text>
+  <rect x="242" y="51" width="76" height="24" rx="4" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="254" y="67" class="f btn" style="fill:#b91c1c;">🗑 行削除</text>
+  <rect x="326" y="51" width="102" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="336" y="67" class="f btn">📥 CSVインポート</text>
+  <rect x="434" y="51" width="106" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="444" y="67" class="f btn">📤 CSVエクスポート</text>
+  <rect x="838" y="51" width="114" height="24" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="848" y="67" class="f btn" style="fill:#15803d;">● ライブ同期 ON</text>
+
+  <!-- Left Tree: Virtual Tables -->
+  <rect x="24" y="92" width="248" height="472" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="114" class="f sec">仮想 DB スキーマ (Factory_QC)</text>
+  <line x1="24" y1="124" x2="272" y2="124" stroke="#e2e8f0"/>
+  <rect x="32" y="134" width="232" height="26" rx="4" fill="#dbeafe"/>
+  <text x="42" y="151" class="mono val" style="fill:#1d4ed8;">🗂 qc_inspections (412行)</text>
+  <text x="42" y="180" class="mono lbl">🗂 spec_master (24行)</text>
+  <text x="42" y="206" class="mono lbl">🗂 qc_blobs (18行)</text>
+  <text x="42" y="232" class="mono lbl">🗂 sensor_logs (1,024行)</text>
+  <text x="42" y="258" class="mono lbl">🗂 lot_history (12行)</text>
+  <line x1="34" y1="280" x2="262" y2="280" stroke="#e2e8f0"/>
+  <text x="38" y="302" class="f sec">カラム定義 (qc_inspections)</text>
+  <text x="42" y="324" class="mono lbl">🔑 serial_no    TEXT</text>
+  <text x="42" y="344" class="mono lbl">   part_no      TEXT</text>
+  <text x="42" y="364" class="mono lbl">   volt_measured DOUBLE</text>
+  <text x="42" y="384" class="mono lbl">   judgement    TEXT</text>
+  <text x="42" y="404" class="mono lbl">   audit_sha256 TEXT</text>
+
+  <!-- Right Live DataGrid -->
+  <rect x="284" y="92" width="672" height="472" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="285" y="93" width="670" height="28" rx="5" fill="#f1f5f9"/>
+  <line x1="284" y1="121" x2="956" y2="121" stroke="#cbd5e1"/>
+  <text x="298" y="111" class="mono sec">serial_no</text>
+  <text x="444" y="111" class="mono sec">part_no</text>
+  <text x="556" y="111" class="mono sec">volt_measured</text>
+  <text x="674" y="111" class="mono sec">judgement</text>
+  <text x="762" y="111" class="mono sec">audit_sha256</text>
+
+  <rect x="285" y="122" width="670" height="30" fill="#ffffff"/>
+  <text x="298" y="141" class="mono val">SN-20261203-0001</text>
+  <text x="444" y="141" class="mono val">MNC-2026A</text>
+  <text x="556" y="141" class="mono val">5.012</text>
+  <text x="674" y="141" class="mono val" style="fill:#15803d;">OK</text>
+  <text x="762" y="141" class="mono lbl">9f86d081884c7d65...</text>
+  <line x1="284" y1="152" x2="956" y2="152" stroke="#e2e8f0"/>
+
+  <rect x="285" y="153" width="670" height="30" fill="#fefce8"/>
+  <text x="298" y="172" class="mono val">SN-20261203-0002</text>
+  <text x="444" y="172" class="mono val">MNC-2026A</text>
+  <rect x="550" y="157" width="96" height="22" rx="3" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="556" y="172" class="mono val" style="fill:#0f766e;">5.420 (編集中)</text>
+  <text x="674" y="172" class="mono val" style="fill:#b91c1c;">NG</text>
+  <text x="762" y="172" class="mono lbl">4b227777d4dd1fc6...</text>
+  <line x1="284" y1="183" x2="956" y2="183" stroke="#e2e8f0"/>
+
+  <rect x="285" y="184" width="670" height="30" fill="#ffffff"/>
+  <text x="298" y="203" class="mono val">SN-20261203-0003</text>
+  <text x="444" y="203" class="mono val">MNC-2026B</text>
+  <text x="556" y="203" class="mono val">3.305</text>
+  <text x="674" y="203" class="mono val" style="fill:#15803d;">OK</text>
+  <text x="762" y="203" class="mono lbl">e3b0c44298fc1c14...</text>
+  <line x1="284" y1="214" x2="956" y2="214" stroke="#e2e8f0"/>
+
+  <rect x="296" y="514" width="648" height="36" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="310" y="536" class="f lbl" style="fill:#0f766e;">💡 セルを直接編集すると、稼働中の仮想 DB 応答（Db_Lookup / Db_SelectToRange）へ即座に反映されます。</text>
+</svg>

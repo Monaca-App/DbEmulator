@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 450" width="980" height="450">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .hdr { font-size: 13px; font-weight: 700; fill: #0f766e; }
+      .title { font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .lbl { font-size: 10.5px; fill: #475569; }
+      .val { font-size: 10.5px; font-weight: 600; fill: #0f172a; }
+      .btn { font-size: 10.5px; font-weight: 600; fill: #1e293b; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="980" height="450" fill="#eef2f6"/>
+  <text x="20" y="26" class="f hdr">第 2 プロパティ画面 (DbEndpointPropertiesDialog) — モード ⑤ HTTP JSON-SQL ゲートウェイ (HttpJsonToDbGateway)</text>
+  <rect x="18" y="40" width="460" height="392" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+  <path d="M26,40 H470 A8,8 0 0 1 478,48 V70 H18 V48 A8,8 0 0 1 26,40 Z" fill="#f1f5f9"/>
+  <line x1="18" y1="70" x2="478" y2="70" stroke="#cbd5e1"/>
+  <text x="30" y="60" class="f title">① フロントエンド受付 詳細プロパティ</text>
+  <text x="460" y="60" class="f lbl">✕</text>
+  <rect x="30" y="80" width="162" height="26" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="40" y="97" class="f val" style="fill:#0f766e;">動作モード専用プロパティ</text>
+  <rect x="30" y="105" width="436" height="272" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="42" y="136" class="f lbl">受付バインドアドレス:</text>
+  <rect x="180" y="120" width="272" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="188" y="136" class="mono val">127.0.0.1</text>
+  <text x="42" y="170" class="f lbl">HTTP 受付ポート:</text>
+  <rect x="180" y="154" width="272" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="188" y="170" class="mono val">18080</text>
+  <text x="42" y="204" class="f lbl">API エンドポイント:</text>
+  <rect x="180" y="188" width="272" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="188" y="204" class="mono val">/api/sql</text>
+  <text x="42" y="238" class="f lbl">API キー参照名 (任意):</text>
+  <rect x="180" y="222" width="272" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="188" y="238" class="mono val">EdgeApiKey_DPAPI</text>
+  <text x="42" y="362" class="f lbl" style="fill:#047857;">※ POST JSON ({ &quot;sql&quot;: &quot;...&quot; }) を受信して DB 実行します。</text>
+  <rect x="250" y="392" width="130" height="28" rx="4" fill="#0d9488"/>
+  <text x="315" y="410" text-anchor="middle" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">OK（第 1 画面へ反映）</text>
+  <rect x="386" y="392" width="80" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="426" y="410" text-anchor="middle" class="f btn">キャンセル</text>
+  <rect x="502" y="40" width="460" height="392" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+  <path d="M510,40 H954 A8,8 0 0 1 962,48 V70 H502 V48 A8,8 0 0 1 510,40 Z" fill="#f1f5f9"/>
+  <line x1="502" y1="70" x2="962" y2="70" stroke="#cbd5e1"/>
+  <text x="514" y="60" class="f title">② バックエンド接続先 詳細プロパティ</text>
+  <text x="944" y="60" class="f lbl">✕</text>
+  <rect x="514" y="80" width="162" height="26" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="524" y="97" class="f val" style="fill:#0f766e;">動作モード専用プロパティ</text>
+  <rect x="680" y="80" width="136" height="26" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="690" y="97" class="f val" style="fill:#1d4ed8;">[DUCKDB] 拡張</text>
+  <rect x="514" y="105" width="436" height="272" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="526" y="136" class="f lbl">実行先 DB 拡張:</text>
+  <rect x="664" y="120" width="272" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
+  <text x="672" y="136" class="f val">DUCKDB — DuckDB 拡張 ▾</text>
+  <text x="526" y="170" class="f lbl">DPAPI接続プロファイル:</text>
+  <rect x="664" y="154" width="272" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="672" y="170" class="mono val">Analytics_DuckDB</text>
+  <text x="526" y="204" class="f lbl">差異吸収ステージング:</text>
+  <rect x="664" y="193" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="667" y="204" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="684" y="204" class="f val" style="fill:#0f766e;">仮想DB介在（疑似TX・直列化・マクロ）</text>
+  <text x="526" y="362" class="f lbl" style="fill:#1d4ed8;"></text>
+  <rect x="734" y="392" width="130" height="28" rx="4" fill="#0d9488"/>
+  <text x="799" y="410" text-anchor="middle" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">OK（第 1 画面へ反映）</text>
+  <rect x="870" y="392" width="80" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="910" y="410" text-anchor="middle" class="f btn">キャンセル</text>
+</svg>

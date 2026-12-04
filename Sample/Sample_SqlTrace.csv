@@ -1,0 +1,4 @@
+﻿Timestamp,Sql,Result
+2026-12-04 08:00:01,"SELECT TOP 5 [serial_no], ISNULL([volt_measured], 0) FROM [qc_inspections]","OK (5 rows)"
+2026-12-04 08:00:02,"INSERT INTO [qc_inspections] ([serial_no], [part_no], [volt_measured], [judgement]) VALUES (@p1, @p2, @p3, @p4)","OK (1 row)"
+2026-12-04 08:00:03,"SELECT COUNT(*) FROM [spec_master]","2"

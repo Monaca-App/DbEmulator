@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #475569; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="980" height="560" fill="#eef2f6"/>
+  <rect x="14" y="12" width="952" height="536" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+  <path d="M22,12 H958 A8,8 0 0 1 966,20 V44 H14 V20 A8,8 0 0 1 22,12 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="44" x2="966" y2="44" stroke="#cbd5e1"/>
+  <text x="28" y="32" class="f title">第 1 プロパティ画面：チャネル・動作モード設定 (DbChannelConfigDialog) — TDS_to_SQLite_Bridge</text>
+  <text x="944" y="32" class="f lbl">✕</text>
+
+  <!-- Header -->
+  <rect x="24" y="54" width="932" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="38" y="80" class="f lbl">チャネル名:</text>
+  <rect x="108" y="64" width="210" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="116" y="80" class="mono val">TDS_to_SQLite_Bridge</text>
+  <text x="328" y="80" class="f lbl">動作モード(自動/選択):</text>
+  <rect x="448" y="64" width="272" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
+  <text x="458" y="80" class="f val" style="fill:#0f766e;">異種 DB 方言変換ブリッジ ▾</text>
+  <rect x="732" y="64" width="134" height="24" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="746" y="80" class="f btn" style="fill:#047857;">✓ 自動起動を有効</text>
+
+  <!-- 4 Top-Level Tabs Only -->
+  <rect x="24" y="108" width="174" height="28" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="36" y="126" class="f val" style="fill:#0f766e;">1. 接続・インタフェース変換</text>
+  <rect x="202" y="108" width="166" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="214" y="126" class="f lbl">2. SQL自動応答・プリセット</text>
+  <rect x="372" y="108" width="106" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="388" y="126" class="f lbl">3. 障害注入</text>
+  <rect x="482" y="108" width="150" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="494" y="126" class="f lbl">4. データ生成・シナリオ</text>
+
+  <!-- Main Body -->
+  <rect x="24" y="135" width="932" height="360" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+
+  <!-- Left Summary Box -->
+  <rect x="40" y="152" width="424" height="218" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="54" y="174" class="f sec">① フロントエンド受付（独立選択）</text>
+  <line x1="40" y1="184" x2="464" y2="184" stroke="#e2e8f0"/>
+  <text x="56" y="210" class="f val" style="fill:#0f766e;">受付種別:</text>
+  <rect x="122" y="194" width="328" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
+  <text x="132" y="210" class="f val">DB プロトコル (TCP) ▾</text>
+  <text x="56" y="242" class="f lbl">受付拡張: SQLSERVER</text>
+  <text x="56" y="264" class="mono lbl">バインドアドレス: 127.0.0.1</text>
+  <text x="56" y="286" class="mono lbl">受付ポート番号: 11433</text>
+  <rect x="54" y="324" width="396" height="32" rx="4" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="252" y="344" text-anchor="middle" class="f btn" style="fill:#0369a1;">フロントエンド詳細プロパティを開く（第 2 画面）...</text>
+
+  <!-- Arrow -->
+  <text x="472" y="266" class="f" style="font-size:22px;font-weight:700;fill:#0d9488;">➔</text>
+
+  <!-- Right Summary Box -->
+  <rect x="502" y="152" width="438" height="218" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="516" y="174" class="f sec">② バックエンド接続先（独立選択）</text>
+  <line x1="502" y1="184" x2="940" y2="184" stroke="#e2e8f0"/>
+  <text x="518" y="210" class="f val" style="fill:#1d4ed8;">実行先種別:</text>
+  <rect x="594" y="194" width="332" height="24" rx="4" fill="#ffffff" stroke="#3b82f6"/>
+  <text x="604" y="210" class="f val">実 DB サーバ（異種 DB 方言変換） ▾</text>
+  <text x="518" y="242" class="f lbl">接続先 DB 拡張: SQLITE</text>
+  <text x="518" y="264" class="mono lbl">DPAPI プロファイル: Local_QC_SQLite</text>
+  <rect x="516" y="324" width="316" height="32" rx="4" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="674" y="344" text-anchor="middle" class="f btn" style="fill:#0369a1;">バックエンド詳細プロパティを開く（第 2 画面）...</text>
+  <rect x="838" y="324" width="88" height="32" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="882" y="344" text-anchor="middle" class="f btn" style="fill:#1d4ed8;">接続テスト</text>
+
+  <!-- Guide -->
+  <rect x="40" y="384" width="900" height="96" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="56" y="405" class="f sec" style="fill:#0f766e;">接続方法・クライアント接続先ガイド（自動生成）</text>
+  <line x1="40" y1="414" x2="940" y2="414" stroke="#99f6e4"/>
+  <text x="56" y="434" class="f val">【動作モード】 異種 DB 方言変換ブリッジ</text>
+  <text x="56" y="453" class="mono lbl" style="fill:#0f172a;">【クライアント接続先】 127.0.0.1:11433   ➔   【バックエンド】 SQLITE / Local_QC_SQLite</text>
+  <text x="56" y="472" class="f lbl">【設定手順】 各ブロック下部のボタンから、選択中モード専用の第 2 プロパティ画面（別ウィンドウ）を開いて編集します。</text>
+
+  <!-- Footer -->
+  <rect x="748" y="508" width="108" height="28" rx="4" fill="#0d9488"/>
+  <text x="802" y="526" text-anchor="middle" class="f" style="font-size:12px;font-weight:700;fill:#ffffff;">OK (設定反映)</text>
+  <rect x="864" y="508" width="92" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="910" y="526" text-anchor="middle" class="f btn">キャンセル</text>
+</svg>

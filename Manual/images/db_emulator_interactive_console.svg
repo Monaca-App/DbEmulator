@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" width="980" height="590">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #475569; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="590" fill="#eef2f6"/>
+  <rect x="14" y="12" width="952" height="566" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title Bar -->
+  <path d="M22,12 H958 A8,8 0 0 1 966,20 V44 H14 V20 A8,8 0 0 1 22,12 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="44" x2="966" y2="44" stroke="#cbd5e1"/>
+  <text x="28" y="32" class="f title">SQL 対話・方言変換検証コンソール (SqlInteractiveConsoleForm) — 独立モードレス</text>
+  <text x="944" y="32" class="f lbl">✕</text>
+
+  <!-- Dialect Bar -->
+  <rect x="24" y="54" width="932" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="78" class="f lbl">変換元方言:</text>
+  <rect x="108" y="62" width="150" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="118" y="78" class="mono val">SqlServer (T-SQL) ▾</text>
+  <text x="270" y="79" class="f" style="font-size:15px;font-weight:700;fill:#0d9488;">➔</text>
+  <text x="294" y="78" class="f lbl">変換先方言:</text>
+  <rect x="364" y="62" width="150" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
+  <text x="374" y="78" class="mono val" style="fill:#0f766e;">PostgreSQL ▾</text>
+  <text x="530" y="78" class="f lbl">実行先:</text>
+  <rect x="576" y="62" width="166" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="586" y="78" class="mono val">MES_PG_Mock ▾</text>
+  <rect x="754" y="62" width="92" height="24" rx="4" fill="#0d9488"/>
+  <text x="772" y="78" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">▶ 変換＆実行</text>
+  <rect x="854" y="62" width="90" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="866" y="78" class="f btn" style="fill:#1d4ed8;">⇄ 変換のみ</text>
+
+  <!-- Input / Output Split -->
+  <rect x="24" y="104" width="460" height="194" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="25" y="105" width="458" height="24" rx="5" fill="#f1f5f9"/>
+  <text x="36" y="121" class="f sec">入力 SQL（SqlServer 記法）</text>
+  <text x="36" y="150" class="mono val">SELECT TOP 5 [serial_no], [part_no],</text>
+  <text x="36" y="170" class="mono val">       ISNULL([volt_measured], 0.0) AS [volt],</text>
+  <text x="36" y="190" class="mono val">       GETDATE() AS [checked_at]</text>
+  <text x="36" y="210" class="mono val">FROM [qc_inspections]</text>
+  <text x="36" y="230" class="mono val">WHERE [part_no] = @p1 AND [judgement] = @p2;</text>
+  <line x1="24" y1="252" x2="484" y2="252" stroke="#e2e8f0"/>
+  <text x="36" y="272" class="mono lbl">Params: @p1="MNC-2026A", @p2="OK"</text>
+
+  <rect x="496" y="104" width="460" height="194" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+  <rect x="497" y="105" width="458" height="24" rx="5" fill="#ccfbf1"/>
+  <text x="508" y="121" class="f sec" style="fill:#0f766e;">リアルタイム変換プレビュー（PostgreSQL 記法）</text>
+  <text x="508" y="150" class="mono val" style="fill:#0f766e;">SELECT "serial_no", "part_no",</text>
+  <text x="508" y="170" class="mono val" style="fill:#0f766e;">       COALESCE("volt_measured", 0.0) AS "volt",</text>
+  <text x="508" y="190" class="mono val" style="fill:#0f766e;">       CURRENT_TIMESTAMP AS "checked_at"</text>
+  <text x="508" y="210" class="mono val" style="fill:#0f766e;">FROM "qc_inspections"</text>
+  <text x="508" y="230" class="mono val" style="fill:#0f766e;">WHERE "part_no" = $1 AND "judgement" = $2</text>
+  <text x="508" y="250" class="mono val" style="fill:#0f766e;">LIMIT 5;</text>
+  <text x="508" y="280" class="f lbl" style="fill:#047857;">✓ 構文正常 / パラメータ 2 件バインド保持 / 変換時間 0.3ms</text>
+
+  <!-- F1-F8 Quick Slots -->
+  <rect x="24" y="308" width="932" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="36" y="330" class="f lbl">クイックスロット:</text>
+  <rect x="134" y="314" width="96" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="142" y="330" class="f btn">F1: 規格Lookup</text>
+  <rect x="236" y="314" width="96" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="244" y="330" class="f btn">F2: 実績INSERT</text>
+  <rect x="338" y="314" width="96" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="346" y="330" class="f btn">F3: UPSERT検証</text>
+  <rect x="440" y="314" width="112" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="448" y="330" class="f btn">F4: LineProtocol</text>
+  <rect x="558" y="314" width="96" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="568" y="330" class="f btn">F5: 過去50件</text>
+
+  <!-- Result Set Grid -->
+  <rect x="24" y="354" width="932" height="210" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="25" y="355" width="930" height="26" rx="5" fill="#f1f5f9"/>
+  <text x="36" y="372" class="f sec">実行結果セット（3行取得 / 所要 2.1ms）</text>
+  <line x1="24" y1="381" x2="956" y2="381" stroke="#cbd5e1"/>
+  <text x="38" y="400" class="mono sec">serial_no</text>
+  <text x="210" y="400" class="mono sec">part_no</text>
+  <text x="380" y="400" class="mono sec">volt</text>
+  <text x="520" y="400" class="mono sec">checked_at</text>
+  <line x1="24" y1="408" x2="956" y2="408" stroke="#e2e8f0"/>
+  <text x="38" y="428" class="mono val">SN-20261203-0001</text>
+  <text x="210" y="428" class="mono val">MNC-2026A</text>
+  <text x="380" y="428" class="mono val">5.012</text>
+  <text x="520" y="428" class="mono val">2026-12-03T08:02:14.128+09:00</text>
+  <line x1="24" y1="438" x2="956" y2="438" stroke="#f1f5f9"/>
+  <text x="38" y="458" class="mono val">SN-20261203-0002</text>
+  <text x="210" y="458" class="mono val">MNC-2026A</text>
+  <text x="380" y="458" class="mono val">4.998</text>
+  <text x="520" y="458" class="mono val">2026-12-03T08:02:14.890+09:00</text>
+  <line x1="24" y1="468" x2="956" y2="468" stroke="#f1f5f9"/>
+  <text x="38" y="488" class="mono val">SN-20261203-0003</text>
+  <text x="210" y="488" class="mono val">MNC-2026A</text>
+  <text x="380" y="488" class="mono val">5.004</text>
+  <text x="520" y="488" class="mono val">2026-12-03T08:02:15.412+09:00</text>
+</svg>
