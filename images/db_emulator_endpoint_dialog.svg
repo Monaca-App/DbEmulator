@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 490" font-family="Yu Gothic UI, Meiryo, sans-serif">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="780" height="490" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 490" font-family="Yu Gothic UI, Meiryo, sans-serif">
   <rect x="8" y="8" width="764" height="474" rx="8" fill="#F3F5F8" stroke="#475569" stroke-width="1.5"/>
   <rect x="8" y="8" width="764" height="34" rx="8" fill="#0F172A"/>
   <rect x="8" y="30" width="764" height="12" fill="#0F172A"/>
