@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" width="980" height="590">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #475569; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+      .th { font-size: 11px; font-weight: 700; fill: #334155; }
+      .td { font-size: 11px; fill: #0f172a; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="590" fill="#eef2f6"/>
+  <rect x="14" y="12" width="952" height="566" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title Bar -->
+  <path d="M22,12 H958 A8,8 0 0 1 966,20 V44 H14 V20 A8,8 0 0 1 22,12 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="44" x2="966" y2="44" stroke="#cbd5e1"/>
+  <text x="28" y="32" class="f title">チャネル・インタフェース変換設定 (DbChannelConfigDialog) — MES_PG_VirtualMock</text>
+  <text x="944" y="32" class="f lbl">✕</text>
+
+  <!-- Header Fields -->
+  <rect x="24" y="54" width="932" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="38" y="80" class="f lbl">チャネル名:</text>
+  <rect x="108" y="64" width="210" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="116" y="80" class="mono val">MES_PG_VirtualMock</text>
+  <text x="336" y="80" class="f lbl">動作モード:</text>
+  <rect x="406" y="64" width="260" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
+  <text x="414" y="80" class="f val" style="fill:#0f766e;">VirtualInMemory ▾</text>
+  <rect x="688" y="64" width="130" height="24" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="702" y="80" class="f btn" style="fill:#047857;">✓ 自動起動を有効</text>
+
+  <!-- Tab Strip (Tab 2 active) -->
+  <rect x="24" y="108" width="166" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="36" y="126" class="f lbl">1. 接続・インタフェース変換</text>
+  <rect x="194" y="108" width="174" height="28" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="206" y="126" class="f val" style="fill:#0f766e;">2. SQL自動応答・プリセット</text>
+  <rect x="372" y="108" width="102" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="388" y="126" class="f lbl">3. 障害注入</text>
+  <rect x="478" y="108" width="150" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="490" y="126" class="f lbl">4. データ生成・シナリオ</text>
+
+  <!-- Tab Body -->
+  <rect x="24" y="135" width="932" height="390" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+
+  <!-- Top Bar: Preset & Rule Add/Delete -->
+  <rect x="36" y="146" width="908" height="44" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="50" y="172" class="f lbl">標準スキーマプリセット:</text>
+  <rect x="196" y="156" width="210" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="206" y="172" class="mono val">Factory_QC (製造品質検査) ▾</text>
+  <rect x="424" y="155" width="116" height="26" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="442" y="172" class="f btn" style="fill:#047857;">＋ ルール追加</text>
+  <rect x="548" y="155" width="84" height="26" rx="4" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="568" y="172" class="f btn" style="fill:#b91c1c;">削除</text>
+  <text x="652" y="172" class="f lbl">（Factory_QC / IoT_Telemetry / MES_LotTracking / General_Orders）</text>
+
+  <!-- Rules DataGridView -->
+  <rect x="36" y="200" width="908" height="312" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="37" y="201" width="906" height="28" fill="#f1f5f9"/>
+  <line x1="36" y1="229" x2="944" y2="229" stroke="#cbd5e1"/>
+  <text x="48" y="219" class="f th">有効</text>
+  <text x="98" y="219" class="f th">ルール名</text>
+  <text x="234" y="219" class="f th">照合方式</text>
+  <text x="336" y="219" class="f th">SQL 照合パターン</text>
+  <text x="612" y="219" class="f th">応答ペイロード / 結果要約</text>
+  <text x="836" y="219" class="f th">擬似エラー</text>
+
+  <!-- Row 1 -->
+  <rect x="37" y="230" width="906" height="34" fill="#eff6ff"/>
+  <line x1="36" y1="264" x2="944" y2="264" stroke="#e2e8f0"/>
+  <rect x="54" y="240" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="57" y="251" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="98" y="251" class="mono val">SpecLookup</text>
+  <text x="234" y="251" class="mono td">Contains</text>
+  <text x="336" y="251" class="mono td">SELECT * FROM spec_master</text>
+  <text x="612" y="251" class="mono td">{"min":3.20,"max":3.40,"unit":"V"}</text>
+  <text x="836" y="251" class="mono lbl">(なし)</text>
+
+  <!-- Row 2 -->
+  <rect x="37" y="265" width="906" height="34" fill="#ffffff"/>
+  <line x1="36" y1="299" x2="944" y2="299" stroke="#e2e8f0"/>
+  <rect x="54" y="275" width="14" height="14" rx="2" fill="#2563eb"/>
+  <text x="57" y="286" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="98" y="286" class="mono val">InsertResult</text>
+  <text x="234" y="286" class="mono td">TableOperation</text>
+  <text x="336" y="286" class="mono td">INSERT INTO qc_results</text>
+  <text x="612" y="286" class="mono td">OK (affected=1, id=1042)</text>
+  <text x="836" y="286" class="mono lbl">(なし)</text>
+
+  <!-- Row 3 -->
+  <rect x="37" y="300" width="906" height="34" fill="#fef2f2"/>
+  <line x1="36" y1="334" x2="944" y2="334" stroke="#e2e8f0"/>
+  <rect x="54" y="310" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="98" y="321" class="mono val">DupSerialErr</text>
+  <text x="234" y="321" class="mono td">Regex</text>
+  <text x="336" y="321" class="mono td">INSERT.*SN-DUP-.*</text>
+  <text x="612" y="321" class="mono td">ERROR: duplicate key value</text>
+  <text x="836" y="321" class="mono" style="font-size:11px;font-weight:700;fill:#b91c1c;">23505</text>
+
+  <!-- Footer Buttons -->
+  <rect x="738" y="538" width="118" height="28" rx="4" fill="#0d9488"/>
+  <text x="756" y="556" class="f" style="font-size:12px;font-weight:700;fill:#ffffff;">OK (設定反映)</text>
+  <rect x="864" y="538" width="92" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="882" y="556" class="f btn">キャンセル</text>
+</svg>

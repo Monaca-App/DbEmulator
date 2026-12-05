@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" width="980" height="590">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #475569; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="590" fill="#eef2f6"/>
+  <rect x="14" y="12" width="952" height="566" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title Bar -->
+  <path d="M22,12 H958 A8,8 0 0 1 966,20 V44 H14 V20 A8,8 0 0 1 22,12 Z" fill="#f1f5f9"/>
+  <line x1="14" y1="44" x2="966" y2="44" stroke="#cbd5e1"/>
+  <text x="28" y="32" class="f title">チャネル・インタフェース変換設定 (DbChannelConfigDialog) — Influx_to_DuckDB_Gateway</text>
+  <text x="944" y="32" class="f lbl">✕</text>
+
+  <!-- Header Fields -->
+  <rect x="24" y="54" width="932" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="38" y="80" class="f lbl">チャネル名:</text>
+  <rect x="108" y="64" width="210" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="116" y="80" class="mono val">Influx_to_DuckDB_Gateway</text>
+  <text x="336" y="80" class="f lbl">動作モード:</text>
+  <rect x="406" y="64" width="260" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
+  <text x="414" y="80" class="f val" style="fill:#0f766e;">InfluxToRdbBridge ▾</text>
+  <rect x="688" y="64" width="130" height="24" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="702" y="80" class="f btn" style="fill:#047857;">✓ 自動起動を有効</text>
+
+  <!-- Tab Strip (Tab 4 active) -->
+  <rect x="24" y="108" width="166" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="36" y="126" class="f lbl">1. 接続・インタフェース変換</text>
+  <rect x="194" y="108" width="174" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="206" y="126" class="f lbl">2. SQL自動応答・プリセット</text>
+  <rect x="372" y="108" width="102" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="388" y="126" class="f lbl">3. 障害注入</text>
+  <rect x="478" y="108" width="150" height="28" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="490" y="126" class="f val" style="fill:#1d4ed8;">4. データ生成・シナリオ</text>
+
+  <!-- Tab Body -->
+  <rect x="24" y="135" width="932" height="390" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+
+  <!-- Periodic Data Generation Card -->
+  <rect x="42" y="156" width="894" height="168" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <rect x="60" y="174" width="16" height="16" rx="3" fill="#2563eb"/>
+  <text x="63" y="186" class="f" style="font-size:11px;fill:#ffffff;">✓</text>
+  <text x="84" y="187" class="f sec" style="fill:#1e40af;">定周期ダミーデータ自動投入（仮想テーブルへの周期 INSERT）を有効にする</text>
+  <line x1="42" y1="202" x2="936" y2="202" stroke="#bfdbfe"/>
+
+  <text x="60" y="234" class="f lbl">定周期生成間隔 (ms):</text>
+  <rect x="220" y="218" width="130" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="232" y="234" class="mono val">1000</text>
+  <text x="364" y="234" class="f lbl">（設定範囲: 250 ms 〜 60,000 ms / 250 ms 刻み）</text>
+
+  <text x="60" y="274" class="f lbl">稼働中は指定間隔ごとに仮想テーブルへ連番シリアル・現在時刻・揺らぎ測定値（$RANDF$ / $SEQ$）を自動投入します。</text>
+  <text x="60" y="296" class="f lbl">投入されたレコードは「仮想テーブルデータ監視画面（画面 ⑤）」および Excel 側 SELECT クエリから即時参照できます。</text>
+
+  <!-- Scenario Description Card -->
+  <rect x="42" y="340" width="894" height="162" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="364" class="f sec">動的マクロ ＆ トリガ連動シナリオ例</text>
+  <line x1="42" y1="376" x2="936" y2="376" stroke="#e2e8f0"/>
+  <rect x="60" y="390" width="858" height="94" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="74" y="412" class="mono val" style="fill:#0f766e;">1. 定周期生成 : INSERT INTO qc_results (serial_no, volt, judge, ts) VALUES ('SN-$SEQ:0001$', $RANDF:3.25,3.35$, 'OK', '$NOW$')</text>
+  <text x="74" y="438" class="mono lbl">2. 状態遷移   : 100 件投入ごとに規格外値 (3.95V / 'NG') を混入し、上位監視・アラート発報シーケンスを自動検証</text>
+  <text x="74" y="464" class="mono lbl">3. 永続化連携 : 終了時に JSON / CSV スナップショット保存し、次回テストでも同一データセットから再現可能</text>
+
+  <!-- Footer Buttons -->
+  <rect x="738" y="538" width="118" height="28" rx="4" fill="#0d9488"/>
+  <text x="756" y="556" class="f" style="font-size:12px;font-weight:700;fill:#ffffff;">OK (設定反映)</text>
+  <rect x="864" y="538" width="92" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="882" y="556" class="f btn">キャンセル</text>
+</svg>
