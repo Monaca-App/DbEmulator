@@ -78,7 +78,7 @@
 | **当工房 DB 製品群** | `DBAddIn`（Excel VSTO）、`DB.exe`、`TermAddIn`（`DbAnalysis.Core` 統合） | TCP（PG / MySQL / TDS）、HTTP JSON-SQL、Named Pipe |
 | **汎用 DB クライアント・BI** | Microsoft Access（ODBC リンクテーブル）、DBeaver、pgAdmin、SSMS、Grafana | PG Wire v3、MySQL Protocol、TDS、InfluxDB HTTP v2 |
 | **プログラミング言語** | Python (`psycopg2`, `pymysql`, `pyodbc`, `requests`), C# / .NET, Node.js, LabVIEW | TCP ワイヤプロトコル、HTTP/REST、Named Pipe |
-| **バックエンド実 DB（全 9 種）** | SQLite、Access、ODBC、SQL Server、PostgreSQL、MySQL、Oracle、DuckDB、InfluxDB | `Apr/DB/ExtAnalysis/DbAnalysis.*.dll` 動的ロード |
+| **バックエンド実 DB（全 9 種）** | SQLite、Access、ODBC、SQL Server、PostgreSQL、MySQL、Oracle、DuckDB、InfluxDB | `DbAnalysis.*.dll` 動的ロード |
 
 ## 1.3 はじめて使う方向け・基本用語の解説（公式参考リンク付き）
 
