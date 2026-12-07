@@ -62,8 +62,8 @@
 
 ## 1.1 本ツールの目的と 4 つの代表的な活用シーン
 
-1. **本番 DB 不在での完全オフライン開発（サーバ・Docker 不要）**:
-   工場の基幹 SQL Server・Oracle・PostgreSQL にアクセスできない開発 PC 上で、内蔵仮想 DB（4 種標準プリセット）を数秒で立ち上げ、`DBAddIn`・Excel・Python・C# アプリの結合開発を進められます。
+1. **本番 DB・外部 ODBC ドライバ不在での完全オフライン開発（サーバ・Docker 不要）**:
+   工場の基幹 SQL Server・Oracle・PostgreSQL にアクセスできない開発 PC や、ODBC ドライバ未導入の PC でも、`DbEmulator` を起動するだけで内蔵仮想 DB（`Factory_QC` の `spec_master`・`qc_results`・`evidences` 等 4 種標準プリセット）と **ドライバーエミュレート待受（NamedPipe: `MonacaDbEmulator_Driver`）** が自動稼働し、`DBAddIn` / Excel サンプルの全 14 コマンドをそのまま実データで検証できます。
 2. **異種 DB 間のインタフェース・SQL 方言透過変換（無改修移行）**:
    既存の SQL Server / Oracle / Access 向けクライアントを改修せずに、フロントエンド仮想リスナーで受けたクエリを SQLite・PostgreSQL・DuckDB・InfluxDB へリアルタイム変換して実行・移行検証できます。
 3. **実機では再現困難な異常系・オフライン退避（Store & Forward）検証**:
@@ -103,7 +103,7 @@
 
 ## 1.5 起動・終了手順とウィンドウ位置の自動記憶・初期化
 
-* **起動**: スタートメニューまたは `DbEmulator.exe` を引数なしで起動すると GUI が開きます。
+* **起動**: スタートメニューまたは `DbEmulator.exe` を引数なしで起動すると GUI が開き、ドライバーエミュレート待受（`\\.\pipe\MonacaDbEmulator_Driver`）が自動開始されます。この状態で Excel 側の `DBAddIn` から `Db_Open` を実行すると、実 ODBC ドライバ未導入環境でも自動的に `DbEmulator` へフォールバック接続され、SQL トラフィックモニターおよび仮想テーブルインスペクタへリアルタイム反映されます。
 * **終了**: メイン画面の **[×]** または `ファイル(F)` ➔ `終了` を選択すると、稼働中の全チャネルおよび Access ワーカーを安全に停止し、チャネル構成（`channels.demu.xml`）および全 7 画面の位置・サイズ・DPI（`Setting.xml`）を自動保存して終了します。
 * **ウィンドウ位置リセット**: マルチモニター切断等でサブ画面が見えなくなった場合は、`設定(S)` ➔ `ウィンドウ配置リセット` またはコマンドライン `DbEmulator.exe --window-init` で初期位置へ戻せます。
 
