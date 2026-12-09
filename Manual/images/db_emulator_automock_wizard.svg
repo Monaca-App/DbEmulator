@@ -24,50 +24,79 @@
   <text x="28" y="32" class="f title">SQL ログ自動学習・モック ＆ スキーマ自動生成 (AutoMockSchemaGeneratorForm)</text>
   <text x="944" y="32" class="f lbl">✕</text>
 
-  <!-- Step 1: Log Source -->
-  <rect x="24" y="56" width="932" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="38" y="78" class="f sec">Step 1: 実機 SQL トレースログ読込（透過プロキシ履歴 または CSV / JSON ファイル）</text>
-  <rect x="38" y="88" width="590" height="26" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="48" y="105" class="mono val">.\logs\factory_mes_proxy_trace_20261203.csv  (検出クエリ: 1,420件 / テーブル: 3件)</text>
-  <rect x="638" y="88" width="110" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="652" y="105" class="f btn">📂 ファイル選択</text>
-  <rect x="756" y="88" width="184" height="26" rx="4" fill="#0d9488"/>
-  <text x="774" y="105" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">✨ 自動解析・モック抽出</text>
+  <!-- Top: 2-Row Extraction Source Bar -->
+  <rect x="24" y="54" width="932" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <!-- Row 1: CSV Path + 参照... + CSV から自動抽出 -->
+  <text x="38" y="80" class="f lbl">CSV パス:</text>
+  <rect x="102" y="64" width="560" height="26" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="112" y="81" class="mono val">.\logs\factory_mes_proxy_trace_20261203.csv</text>
+  <rect x="670" y="64" width="84" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="712" y="81" text-anchor="middle" class="f btn">参照...</text>
+  <rect x="762" y="64" width="180" height="26" rx="4" fill="#0d9488"/>
+  <text x="852" y="81" text-anchor="middle" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">CSV から自動抽出</text>
+  <!-- Row 2: 現在の SQL トラフィック履歴から抽出 + サマリー -->
+  <rect x="38" y="100" width="268" height="26" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="172" y="117" text-anchor="middle" class="f btn" style="fill:#1d4ed8;">現在の SQL トラフィック履歴から抽出</text>
+  <text x="322" y="117" class="f lbl">抽出サマリー: <tspan class="val" style="fill:#0f766e;">5 ルール抽出済（検出クエリ 1,420 件 / 対象テーブル 3 件）</tspan></text>
 
-  <!-- Step 2: Extracted DDL + Rules -->
-  <rect x="24" y="140" width="456" height="378" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="25" y="141" width="454" height="28" rx="5" fill="#f1f5f9"/>
-  <text x="38" y="159" class="f sec">Step 2-A: 自動推定された仮想テーブル定義 (DDL)</text>
-  <line x1="24" y1="169" x2="480" y2="169" stroke="#cbd5e1"/>
-  <text x="38" y="194" class="mono val" style="fill:#0f766e;">CREATE TABLE "spec_master" (</text>
-  <text x="38" y="212" class="mono val">  "part_no" TEXT PRIMARY KEY,</text>
-  <text x="38" y="230" class="mono val">  "lower_limit" DOUBLE,</text>
-  <text x="38" y="248" class="mono val">  "upper_limit" DOUBLE</text>
-  <text x="38" y="266" class="mono val" style="fill:#0f766e;">); -- サンプル初期データ 12行抽出</text>
-  <text x="38" y="298" class="mono val" style="fill:#0f766e;">CREATE TABLE "qc_inspections" (</text>
-  <text x="38" y="316" class="mono val">  "serial_no" TEXT PRIMARY KEY,</text>
-  <text x="38" y="334" class="mono val">  "part_no" TEXT,</text>
-  <text x="38" y="352" class="mono val">  "volt_measured" DOUBLE,</text>
-  <text x="38" y="370" class="mono val">  "judgement" TEXT</text>
-  <text x="38" y="388" class="mono val" style="fill:#0f766e;">); -- サンプル初期データ 85行抽出</text>
-  <rect x="38" y="424" width="428" height="78" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="50" y="446" class="f sec">実測レイテンシ統計（障害注入へ自動反映）</text>
-  <text x="50" y="468" class="mono lbl">中央値 (P50): 14 ms   |   P95: 48 ms   |   最大: 182 ms</text>
-  <text x="50" y="488" class="f lbl">☑ 実測分布をジッター遅延（10〜50ms）として自動設定</text>
+  <!-- Middle: Single 5-Column DataGridView -->
+  <rect x="24" y="150" width="932" height="368" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="25" y="151" width="930" height="28" rx="5" fill="#f1f5f9"/>
+  <line x1="24" y1="179" x2="956" y2="179" stroke="#cbd5e1"/>
+  <text x="38" y="169" class="f sec">有効</text>
+  <text x="92" y="169" class="f sec">ルール名</text>
+  <text x="234" y="169" class="f sec">照合方式</text>
+  <text x="346" y="169" class="f sec">抽出 SQL パターン</text>
+  <text x="684" y="169" class="f sec">応答ペイロード / 出現回数</text>
 
-  <rect x="492" y="140" width="464" height="378" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="493" y="141" width="462" height="28" rx="5" fill="#f1f5f9"/>
-  <text x="506" y="159" class="f sec">Step 2-B: 自動生成された SQL モック応答ルール (5件)</text>
-  <line x1="492" y1="169" x2="956" y2="169" stroke="#cbd5e1"/>
-  <rect x="504" y="180" width="440" height="58" rx="4" fill="#fefce8" stroke="#fde047"/>
-  <text x="516" y="198" class="mono val">☑ Rule #1 [SELECT ON spec_master] (出現 412回)</text>
-  <text x="516" y="216" class="mono lbl">条件: part_no = @p1  ➔  応答: 規格マスタ 1行JSON返却 (12ms)</text>
-  <rect x="504" y="248" width="440" height="58" rx="4" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="516" y="266" class="mono val">☑ Rule #2 [INSERT ON qc_inspections] (出現 820回)</text>
-  <text x="516" y="284" class="mono lbl">条件: 任意パラメータ  ➔  仮想DBへ書込 &amp; OK:1 返却 (18ms)</text>
-  <rect x="504" y="316" width="440" height="58" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
-  <text x="516" y="334" class="mono val">☑ Rule #3 [SELECT COUNT(*) ON qc_inspections]</text>
-  <text x="516" y="352" class="mono lbl">条件: 集計クエリ  ➔  仮想DB実件数を動的返却</text>
+  <!-- Row 1 -->
+  <rect x="25" y="180" width="930" height="36" fill="#eff6ff"/>
+  <line x1="24" y1="216" x2="956" y2="216" stroke="#e2e8f0"/>
+  <rect x="44" y="191" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="47" y="202" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="92" y="202" class="mono val">Auto_Rule_01</text>
+  <text x="234" y="202" class="mono lbl">Contains</text>
+  <text x="346" y="202" class="mono val">SELECT * FROM spec_master WHERE part_no=@p1</text>
+  <text x="684" y="202" class="mono lbl">1行 JSON 返却 (412回)</text>
+
+  <!-- Row 2 -->
+  <rect x="25" y="217" width="930" height="36" fill="#ffffff"/>
+  <line x1="24" y1="253" x2="956" y2="253" stroke="#e2e8f0"/>
+  <rect x="44" y="228" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="47" y="239" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="92" y="239" class="mono val">Auto_Rule_02</text>
+  <text x="234" y="239" class="mono lbl">TableOperation</text>
+  <text x="346" y="239" class="mono val">INSERT INTO qc_inspections (serial_no, volt) ...</text>
+  <text x="684" y="239" class="mono lbl">OK: affected=1 (820回)</text>
+
+  <!-- Row 3 -->
+  <rect x="25" y="254" width="930" height="36" fill="#f8fafc"/>
+  <line x1="24" y1="290" x2="956" y2="290" stroke="#e2e8f0"/>
+  <rect x="44" y="265" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="47" y="276" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="92" y="276" class="mono val">Auto_Rule_03</text>
+  <text x="234" y="276" class="mono lbl">Contains</text>
+  <text x="346" y="276" class="mono val">SELECT COUNT(*) FROM qc_inspections</text>
+  <text x="684" y="276" class="mono lbl">集計値 85 返却 (96回)</text>
+
+  <!-- Row 4 -->
+  <rect x="25" y="291" width="930" height="36" fill="#ffffff"/>
+  <line x1="24" y1="327" x2="956" y2="327" stroke="#e2e8f0"/>
+  <rect x="44" y="302" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="47" y="313" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="92" y="313" class="mono val">Auto_Rule_04</text>
+  <text x="234" y="313" class="mono lbl">TableOperation</text>
+  <text x="346" y="313" class="mono val">INSERT INTO qc_blobs (serial_no, image_bin) ...</text>
+  <text x="684" y="313" class="mono lbl">OK: affected=1 (64回)</text>
+
+  <!-- Row 5 -->
+  <rect x="25" y="328" width="930" height="36" fill="#f8fafc"/>
+  <line x1="24" y1="364" x2="956" y2="364" stroke="#e2e8f0"/>
+  <rect x="44" y="339" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="92" y="350" class="mono val">Auto_Rule_05</text>
+  <text x="234" y="350" class="mono lbl">Contains</text>
+  <text x="346" y="350" class="mono val">SELECT serial_no, judgement FROM qc_inspections ...</text>
+  <text x="684" y="350" class="mono lbl">直近 10行返却 (28回)</text>
 
   <!-- Footer -->
   <rect x="610" y="532" width="166" height="30" rx="4" fill="#eff6ff" stroke="#3b82f6"/>

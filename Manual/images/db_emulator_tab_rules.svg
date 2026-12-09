@@ -26,16 +26,13 @@
   <text x="28" y="32" class="f title">チャネル・インタフェース変換設定 (DbChannelConfigDialog) — MES_PG_VirtualMock</text>
   <text x="944" y="32" class="f lbl">✕</text>
 
-  <!-- Header Fields -->
+  <!-- Header Fields (2要素のみ: チャネル名 + 自動起動を有効) -->
   <rect x="24" y="54" width="932" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
   <text x="38" y="80" class="f lbl">チャネル名:</text>
-  <rect x="108" y="64" width="210" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="108" y="64" width="320" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
   <text x="116" y="80" class="mono val">MES_PG_VirtualMock</text>
-  <text x="336" y="80" class="f lbl">動作モード:</text>
-  <rect x="406" y="64" width="260" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
-  <text x="414" y="80" class="f val" style="fill:#0f766e;">VirtualInMemory ▾</text>
-  <rect x="688" y="64" width="130" height="24" rx="4" fill="#ecfdf5" stroke="#10b981"/>
-  <text x="702" y="80" class="f btn" style="fill:#047857;">✓ 自動起動を有効</text>
+  <rect x="448" y="64" width="136" height="24" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="462" y="80" class="f btn" style="fill:#047857;">✓ 自動起動を有効</text>
 
   <!-- Tab Strip (Tab 2 active) -->
   <rect x="24" y="108" width="166" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>

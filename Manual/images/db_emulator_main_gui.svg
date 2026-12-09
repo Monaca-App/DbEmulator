@@ -87,8 +87,8 @@
   <text x="404" y="137" class="f th">受付 (Frontend)</text>
   <text x="538" y="137" class="f th">変換先 (Backend)</text>
   <text x="688" y="137" class="f th">方言変換</text>
-  <text x="790" y="137" class="f th">障害注入</text>
-  <text x="880" y="137" class="f th">累計/応答</text>
+  <text x="782" y="137" class="f th">障害注入</text>
+  <text x="862" y="137" class="f th">累計 QPS / 件数</text>
 
   <!-- Row 1 (Selected, Running) -->
   <rect x="25" y="148" width="930" height="36" fill="#eff6ff"/>
@@ -102,8 +102,8 @@
   <text x="404" y="170" class="mono td">TDS :11433</text>
   <text x="538" y="170" class="mono td">SQLite (qc_local.db)</text>
   <text x="688" y="170" class="f td" style="fill:#0f766e;font-weight:600;">ON (TDS→SQLite)</text>
-  <text x="790" y="170" class="f muted">OFF</text>
-  <text x="880" y="170" class="mono td">1,284 / 3ms</text>
+  <text x="782" y="170" class="f muted">OFF</text>
+  <text x="862" y="170" class="mono td">12.4 / 1,284</text>
 
   <!-- Row 2 (Running + Fault) -->
   <rect x="25" y="185" width="930" height="36" fill="#ffffff"/>
@@ -117,9 +117,9 @@
   <text x="404" y="207" class="mono td">PG Wire :15432</text>
   <text x="538" y="207" class="mono td">InMemory (Factory_QC)</text>
   <text x="688" y="207" class="f td">ON (PG→Virtual)</text>
-  <rect x="786" y="193" width="84" height="20" rx="4" fill="#ffedd5" stroke="#f97316"/>
-  <text x="792" y="207" class="f" style="font-size:10px;font-weight:700;fill:#c2410c;">瞬断10%/遅延</text>
-  <text x="880" y="207" class="mono td">412 / 82ms</text>
+  <rect x="778" y="193" width="78" height="20" rx="4" fill="#ffedd5" stroke="#f97316"/>
+  <text x="784" y="207" class="f" style="font-size:9.5px;font-weight:700;fill:#c2410c;">瞬断10%/遅延</text>
+  <text x="862" y="207" class="mono td">4.1 / 412</text>
 
   <!-- Row 3 (Running Influx -> DuckDB) -->
   <rect x="25" y="222" width="930" height="36" fill="#f8fafc"/>
@@ -133,8 +133,8 @@
   <text x="404" y="244" class="mono td">HTTP :18086</text>
   <text x="538" y="244" class="mono td">DuckDB (sensor.duckdb)</text>
   <text x="688" y="244" class="f td" style="fill:#0f766e;font-weight:600;">ON (Line→SQL)</text>
-  <text x="790" y="244" class="f muted">OFF</text>
-  <text x="880" y="244" class="mono td">8,920 / 1ms</text>
+  <text x="782" y="244" class="f muted">OFF</text>
+  <text x="862" y="244" class="mono td">48.2 / 8,920</text>
 
   <!-- Row 4 (Stopped) -->
   <rect x="25" y="259" width="930" height="36" fill="#ffffff"/>
@@ -147,21 +147,18 @@
   <text x="404" y="281" class="mono muted">Pipe :DbEmu_Ora</text>
   <text x="538" y="281" class="mono muted">Oracle (ERP_Stage)</text>
   <text x="688" y="281" class="f muted">透過 (変換なし)</text>
-  <text x="790" y="281" class="f muted">OFF</text>
-  <text x="880" y="281" class="mono muted">0 / -</text>
+  <text x="782" y="281" class="f muted">OFF</text>
+  <text x="862" y="281" class="mono muted">0.0 / 0</text>
 
-  <!-- Summary Card Area inside bottom of grid pane -->
-  <rect x="38" y="456" width="904" height="64" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="52" y="478" class="f sec">選択チャネル詳細: TDS_to_SQLite（異種 DB インタフェース変換ブリッジ）</text>
-  <text x="52" y="498" class="mono muted">Frontend: 127.0.0.1:11433 (SQL Server TDS)  --[SqlDialectTranslator: TOP→LIMIT / [col]→"col" / MERGE→UPSERT]--&gt;  Backend: SQLite (WAL)</text>
-  <text x="52" y="512" class="f muted">DPAPI プロファイル参照: Factory_Local_SQLite   |   SQLインジェクション防止: DbParameter強制バインド有効   |   監査ハッシュ: ON</text>
-
-  <!-- Status Bar -->
+  <!-- Status Bar (4枠: 稼働チャネル数 / 累計クエリ・障害エラー / Accessワーカー実行名 / ライセンス状態) -->
   <rect x="15" y="544" width="950" height="33" rx="4" fill="#f1f5f9"/>
   <line x1="14" y1="544" x2="966" y2="544" stroke="#cbd5e1"/>
-  <text x="28" y="564" class="f td">稼働チャネル: 3 / 4</text>
-  <text x="170" y="564" class="f td">累計クエリ: 10,616 (エラー: 0)</text>
-  <text x="380" y="564" class="f td" style="fill:#c2410c;">障害注入発動: 41回</text>
-  <rect x="652" y="550" width="300" height="21" rx="4" fill="#dcfce7" stroke="#86efac"/>
-  <text x="664" y="564" class="f" style="font-size:11px;font-weight:700;fill:#15803d;">ライセンス: 正規版 (DbEmulator + SQLite, DuckDB)</text>
+  <text x="26" y="564" class="f td">稼働チャネル: 3 / 4 ch</text>
+  <line x1="166" y1="550" x2="166" y2="571" stroke="#cbd5e1"/>
+  <text x="178" y="564" class="f td">累計クエリ: 10,616 (障害/エラー: 41)</text>
+  <line x1="414" y1="550" x2="414" y2="571" stroke="#cbd5e1"/>
+  <text x="426" y="564" class="f td" style="fill:#0f766e;">Access ワーカー: DbAccessWorker32.exe</text>
+  <line x1="664" y1="550" x2="664" y2="571" stroke="#cbd5e1"/>
+  <rect x="724" y="550" width="228" height="21" rx="4" fill="#dcfce7" stroke="#86efac"/>
+  <text x="742" y="564" class="f" style="font-size:11px;font-weight:700;fill:#15803d;">ライセンス: 正規ライセンス認証済</text>
 </svg>

@@ -7,53 +7,42 @@
   <text x="754" y="30" fill="#CBD5E1" font-size="13" text-anchor="end">×</text>
 
   <!-- Tabs -->
-  <rect x="22" y="54" width="180" height="28" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="112" y="73" fill="#0F172A" font-size="12" font-weight="bold" text-anchor="middle">エンドポイント基本設定</text>
-  <rect x="206" y="56" width="210" height="26" rx="4" fill="#E0F2FE" stroke="#0284C7"/>
-  <text x="311" y="74" fill="#0369A1" font-size="12" font-weight="bold" text-anchor="middle">[PostgreSQL] 拡張固有設定</text>
+  <rect x="22" y="54" width="196" height="28" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="120" y="73" fill="#0F172A" font-size="12" font-weight="bold" text-anchor="middle">動作モード専用プロパティ</text>
+  <rect x="222" y="56" width="210" height="26" rx="4" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="327" y="74" fill="#0369A1" font-size="12" font-weight="bold" text-anchor="middle">[PostgreSQL] 拡張固有設定</text>
 
-  <!-- Main Tab Body -->
+  <!-- Main Tab Body (モード4 バックエンド: 実装どおり 4 行のみ) -->
   <rect x="22" y="82" width="736" height="340" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
 
-  <text x="40" y="114" fill="#1E293B" font-size="12" font-weight="bold">対象プロバイダ (拡張プラグイン):</text>
-  <rect x="240" y="96" width="496" height="26" rx="4" fill="#F8FAFC" stroke="#3B82F6"/>
-  <text x="252" y="114" fill="#0F172A" font-size="12">PostgreSQL — PostgreSQL 12〜17 (Npgsql)</text>
-  <text x="724" y="114" fill="#64748B" font-size="11" text-anchor="end">▼</text>
+  <text x="44" y="124" fill="#1E293B" font-size="12" font-weight="bold">変換先異種 DB 拡張:</text>
+  <rect x="240" y="106" width="492" height="28" rx="4" fill="#F8FAFC" stroke="#3B82F6"/>
+  <text x="252" y="125" fill="#0F172A" font-size="12">PostgreSQL — PostgreSQL 12〜17 (Npgsql)</text>
+  <text x="720" y="125" fill="#64748B" font-size="11" text-anchor="end">▼</text>
 
-  <text x="40" y="152" fill="#1E293B" font-size="12" font-weight="bold">接続プロファイル / 接続先:</text>
-  <rect x="240" y="134" width="496" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
-  <text x="252" y="152" fill="#334155" font-size="11.5">Host=127.0.0.1;Port=5432;Database=factory_db;Username=monaca</text>
+  <text x="44" y="172" fill="#1E293B" font-size="12" font-weight="bold">DPAPI プロファイル:</text>
+  <rect x="240" y="154" width="492" height="28" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="252" y="173" fill="#334155" font-size="12">Factory_MES_Prod (Host=127.0.0.1;Port=5432;Database=factory_db)</text>
+  <text x="720" y="173" fill="#64748B" font-size="11" text-anchor="end">▼</text>
 
-  <text x="40" y="190" fill="#1E293B" font-size="12" font-weight="bold">初期スキーマプリセット:</text>
-  <rect x="240" y="172" width="260" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
-  <text x="252" y="190" fill="#334155" font-size="11.5">Factory_QC (品質検査テーブル群)</text>
-  <text x="488" y="190" fill="#64748B" font-size="11" text-anchor="end">▼</text>
+  <text x="44" y="220" fill="#1E293B" font-size="12" font-weight="bold">差異吸収ステージング:</text>
+  <rect x="240" y="206" width="18" height="18" rx="3" fill="#16A34A"/>
+  <text x="249" y="220" fill="#FFFFFF" font-size="12" text-anchor="middle">✓</text>
+  <text x="268" y="220" fill="#1E293B" font-size="12">仮想 DB ステージング介在を有効化（疑似トランザクション / 書込直列化）</text>
 
-  <text x="40" y="228" fill="#1E293B" font-size="12" font-weight="bold">永続ファイルパス / フラッシュ:</text>
-  <rect x="240" y="210" width="360" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
-  <text x="252" y="228" fill="#334155" font-size="11.5">D:\Data\DbEmulator\ch01_state.db</text>
-  <rect x="612" y="210" width="76" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
-  <text x="650" y="228" fill="#334155" font-size="11.5" text-anchor="middle">30</text>
-  <text x="696" y="228" fill="#475569" font-size="11.5">秒</text>
+  <text x="44" y="268" fill="#1E293B" font-size="12" font-weight="bold">キャッシュ鮮度 TTL:</text>
+  <rect x="240" y="250" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="295" y="269" fill="#0F172A" font-size="12" text-anchor="middle">60</text>
+  <text x="362" y="269" fill="#475569" font-size="12">秒（ステージングキャッシュ保持時間）</text>
 
-  <!-- Virtual DB Staging Box -->
-  <rect x="40" y="256" width="696" height="146" rx="6" fill="#F0FDF4" stroke="#16A34A"/>
-  <text x="56" y="280" fill="#166534" font-size="12.5" font-weight="bold">仮想 DB ステージング介在設定 (VirtualDbStagingMediator)</text>
-
-  <rect x="56" y="294" width="16" height="16" rx="3" fill="#16A34A"/>
-  <text x="64" y="307" fill="#FFFFFF" font-size="12" text-anchor="middle">✓</text>
-  <text x="80" y="307" fill="#1E293B" font-size="12">仮想 DB ステージングを有効化（疑似トランザクション / 書込直列化 / ストアドマクロ）</text>
-
-  <text x="56" y="340" fill="#1E293B" font-size="12">ステージングキャッシュ TTL:</text>
-  <rect x="240" y="322" width="100" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
-  <text x="290" y="340" fill="#0F172A" font-size="12" text-anchor="middle">60</text>
-  <text x="350" y="340" fill="#475569" font-size="11.5">秒（未コミット変更の自動タイムアウト）</text>
-
-  <text x="56" y="376" fill="#15803D" font-size="11">※ SQLite / Access / ODBC 等の非対応 DB でも BEGIN/COMMIT/ROLLBACK および並列書込保護を提供</text>
+  <rect x="44" y="308" width="688" height="84" rx="6" fill="#F0FDF4" stroke="#86EFAC"/>
+  <text x="60" y="334" fill="#166534" font-size="11.5" font-weight="bold">※ モード 4（異種 DB 変換ブリッジ）動作概要</text>
+  <text x="60" y="356" fill="#15803D" font-size="11">• 上記 4 項目のみで変換先 DB・認証プロファイル・差異吸収ステージングを構成します。</text>
+  <text x="60" y="376" fill="#15803D" font-size="11">• 変換先プロバイダ固有オプションは右隣「[PostgreSQL] 拡張固有設定」タブで動的提供されます。</text>
 
   <!-- Footer -->
-  <rect x="556" y="436" width="96" height="32" rx="4" fill="#2563EB"/>
-  <text x="604" y="457" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">OK (反映)</text>
+  <rect x="484" y="436" width="168" height="32" rx="4" fill="#2563EB"/>
+  <text x="568" y="457" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">OK（第 1 画面へ反映）</text>
   <rect x="662" y="436" width="96" height="32" rx="4" fill="#E2E8F0" stroke="#94A3B8"/>
   <text x="710" y="457" fill="#1E293B" font-size="12" text-anchor="middle">キャンセル</text>
 </svg>

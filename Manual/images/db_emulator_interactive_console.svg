@@ -26,57 +26,60 @@
 
   <!-- Dialect Bar -->
   <rect x="24" y="54" width="932" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="38" y="78" class="f lbl">変換元方言:</text>
-  <rect x="108" y="62" width="150" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="118" y="78" class="mono val">SqlServer (T-SQL) ▾</text>
-  <text x="270" y="79" class="f" style="font-size:15px;font-weight:700;fill:#0d9488;">➔</text>
-  <text x="294" y="78" class="f lbl">変換先方言:</text>
-  <rect x="364" y="62" width="150" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
-  <text x="374" y="78" class="mono val" style="fill:#0f766e;">PostgreSQL ▾</text>
-  <text x="530" y="78" class="f lbl">実行先:</text>
-  <rect x="576" y="62" width="166" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="586" y="78" class="mono val">MES_PG_Mock ▾</text>
-  <rect x="754" y="62" width="92" height="24" rx="4" fill="#0d9488"/>
-  <text x="772" y="78" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">▶ 変換＆実行</text>
-  <rect x="854" y="62" width="90" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
-  <text x="866" y="78" class="f btn" style="fill:#1d4ed8;">⇄ 変換のみ</text>
+  <text x="34" y="78" class="f lbl">変換元:</text>
+  <rect x="80" y="62" width="144" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="88" y="78" class="mono val">SqlServer (T-SQL) ▾</text>
+  <text x="232" y="79" class="f" style="font-size:15px;font-weight:700;fill:#0d9488;">➔</text>
+  <text x="254" y="78" class="f lbl">変換先:</text>
+  <rect x="300" y="62" width="136" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
+  <text x="310" y="78" class="mono val" style="fill:#0f766e;">PostgreSQL ▾</text>
+  <text x="448" y="78" class="f lbl">実行先:</text>
+  <rect x="494" y="62" width="196" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="504" y="78" class="mono val">MES_PG_Mock ▾</text>
+  <rect x="702" y="62" width="114" height="24" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="759" y="78" text-anchor="middle" class="f btn" style="fill:#0f766e;">⇄ 変換のみ</text>
+  <rect x="826" y="62" width="118" height="24" rx="4" fill="#0d9488"/>
+  <text x="885" y="78" text-anchor="middle" class="f" style="font-size:11px;font-weight:700;fill:#ffffff;">▶ 変換＆実行</text>
+
+  <!-- F1-F8 Quick Slots (上部直下・8ボタン) -->
+  <rect x="24" y="102" width="932" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="32" y="108" width="109" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="86" y="124" text-anchor="middle" class="f btn" style="font-size:9.5px;">F1: TOP-&gt;LIMIT</text>
+  <rect x="147" y="108" width="109" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="201" y="124" text-anchor="middle" class="f btn" style="font-size:9.5px;">F2: PG-&gt;SQLite</text>
+  <rect x="262" y="108" width="109" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="316" y="124" text-anchor="middle" class="f btn" style="font-size:9.5px;">F3: INSERT検査</text>
+  <rect x="377" y="108" width="109" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="431" y="124" text-anchor="middle" class="f btn" style="font-size:9.5px;">F4: COUNT照会</text>
+  <rect x="492" y="108" width="109" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="546" y="124" text-anchor="middle" class="f btn" style="font-size:9.5px;">F5: Influx-&gt;RDB</text>
+  <rect x="607" y="108" width="109" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="661" y="124" text-anchor="middle" class="f btn" style="font-size:9.5px;">F6: Accessカタログ</text>
+  <rect x="722" y="108" width="109" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="776" y="124" text-anchor="middle" class="f btn" style="font-size:9.5px;">F7: Oracle変換</text>
+  <rect x="837" y="108" width="109" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="891" y="124" text-anchor="middle" class="f btn" style="font-size:9.5px;">F8: MySQL変換</text>
 
   <!-- Input / Output Split -->
-  <rect x="24" y="104" width="460" height="194" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="25" y="105" width="458" height="24" rx="5" fill="#f1f5f9"/>
-  <text x="36" y="121" class="f sec">入力 SQL（SqlServer 記法）</text>
-  <text x="36" y="150" class="mono val">SELECT TOP 5 [serial_no], [part_no],</text>
-  <text x="36" y="170" class="mono val">       ISNULL([volt_measured], 0.0) AS [volt],</text>
-  <text x="36" y="190" class="mono val">       GETDATE() AS [checked_at]</text>
-  <text x="36" y="210" class="mono val">FROM [qc_inspections]</text>
-  <text x="36" y="230" class="mono val">WHERE [part_no] = @p1 AND [judgement] = @p2;</text>
-  <line x1="24" y1="252" x2="484" y2="252" stroke="#e2e8f0"/>
-  <text x="36" y="272" class="mono lbl">Params: @p1="MNC-2026A", @p2="OK"</text>
+  <rect x="24" y="146" width="460" height="196" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="25" y="147" width="458" height="24" rx="5" fill="#f1f5f9"/>
+  <text x="36" y="163" class="f sec">入力 SQL（SqlServer 記法）</text>
+  <text x="36" y="192" class="mono val">SELECT TOP 5 [serial_no], [part_no],</text>
+  <text x="36" y="212" class="mono val">       ISNULL([volt_measured], 0.0) AS [volt],</text>
+  <text x="36" y="232" class="mono val">       GETDATE() AS [checked_at]</text>
+  <text x="36" y="252" class="mono val">FROM [qc_inspections]</text>
+  <text x="36" y="272" class="mono val">WHERE [part_no] = 'MNC-2026A' AND [judgement] = 'OK';</text>
 
-  <rect x="496" y="104" width="460" height="194" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
-  <rect x="497" y="105" width="458" height="24" rx="5" fill="#ccfbf1"/>
-  <text x="508" y="121" class="f sec" style="fill:#0f766e;">リアルタイム変換プレビュー（PostgreSQL 記法）</text>
-  <text x="508" y="150" class="mono val" style="fill:#0f766e;">SELECT "serial_no", "part_no",</text>
-  <text x="508" y="170" class="mono val" style="fill:#0f766e;">       COALESCE("volt_measured", 0.0) AS "volt",</text>
-  <text x="508" y="190" class="mono val" style="fill:#0f766e;">       CURRENT_TIMESTAMP AS "checked_at"</text>
-  <text x="508" y="210" class="mono val" style="fill:#0f766e;">FROM "qc_inspections"</text>
-  <text x="508" y="230" class="mono val" style="fill:#0f766e;">WHERE "part_no" = $1 AND "judgement" = $2</text>
-  <text x="508" y="250" class="mono val" style="fill:#0f766e;">LIMIT 5;</text>
-  <text x="508" y="280" class="f lbl" style="fill:#047857;">✓ 構文正常 / パラメータ 2 件バインド保持 / 変換時間 0.3ms</text>
-
-  <!-- F1-F8 Quick Slots -->
-  <rect x="24" y="308" width="932" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="36" y="330" class="f lbl">クイックスロット:</text>
-  <rect x="134" y="314" width="96" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="142" y="330" class="f btn">F1: 規格Lookup</text>
-  <rect x="236" y="314" width="96" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="244" y="330" class="f btn">F2: 実績INSERT</text>
-  <rect x="338" y="314" width="96" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="346" y="330" class="f btn">F3: UPSERT検証</text>
-  <rect x="440" y="314" width="112" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="448" y="330" class="f btn">F4: LineProtocol</text>
-  <rect x="558" y="314" width="96" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="568" y="330" class="f btn">F5: 過去50件</text>
+  <rect x="496" y="146" width="460" height="196" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+  <rect x="497" y="147" width="458" height="24" rx="5" fill="#ccfbf1"/>
+  <text x="508" y="163" class="f sec" style="fill:#0f766e;">リアルタイム変換プレビュー（PostgreSQL 記法）</text>
+  <text x="508" y="192" class="mono val" style="fill:#0f766e;">SELECT "serial_no", "part_no",</text>
+  <text x="508" y="212" class="mono val" style="fill:#0f766e;">       COALESCE("volt_measured", 0.0) AS "volt",</text>
+  <text x="508" y="232" class="mono val" style="fill:#0f766e;">       CURRENT_TIMESTAMP AS "checked_at"</text>
+  <text x="508" y="252" class="mono val" style="fill:#0f766e;">FROM "qc_inspections"</text>
+  <text x="508" y="272" class="mono val" style="fill:#0f766e;">WHERE "part_no" = 'MNC-2026A' AND "judgement" = 'OK'</text>
+  <text x="508" y="292" class="mono val" style="fill:#0f766e;">LIMIT 5;</text>
+  <text x="508" y="324" class="f lbl" style="fill:#047857;">✓ 構文正常 / 方言変換完了 / 変換時間 0.3ms</text>
 
   <!-- Result Set Grid -->
   <rect x="24" y="354" width="932" height="210" rx="6" fill="#ffffff" stroke="#cbd5e1"/>

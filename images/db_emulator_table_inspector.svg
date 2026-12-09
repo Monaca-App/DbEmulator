@@ -24,21 +24,27 @@
   <text x="28" y="32" class="f title">仮想テーブルデータ監視・ライブ編集 (VirtualTableInspectorForm) — MES_PG_Mock</text>
   <text x="944" y="32" class="f lbl">✕</text>
 
-  <!-- Toolbar -->
+  <!-- Toolbar (プリセット: コンボ + プリセット初期化 + 行追加 + 行削除 + CSVインポート/エクスポート + ⚠ TRUNCATE) -->
   <rect x="15" y="45" width="950" height="36" fill="#f8fafc"/>
   <line x1="14" y1="81" x2="966" y2="81" stroke="#cbd5e1"/>
-  <rect x="24" y="51" width="128" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
-  <text x="34" y="67" class="f btn" style="fill:#1d4ed8;">📦 プリセット初期化</text>
-  <rect x="160" y="51" width="76" height="24" rx="4" fill="#dcfce7" stroke="#22c55e"/>
-  <text x="172" y="67" class="f btn" style="fill:#15803d;">＋ 行追加</text>
-  <rect x="242" y="51" width="76" height="24" rx="4" fill="#fee2e2" stroke="#ef4444"/>
-  <text x="254" y="67" class="f btn" style="fill:#b91c1c;">🗑 行削除</text>
-  <rect x="326" y="51" width="102" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="336" y="67" class="f btn">📥 CSVインポート</text>
-  <rect x="434" y="51" width="106" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="444" y="67" class="f btn">📤 CSVエクスポート</text>
-  <rect x="838" y="51" width="114" height="24" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
-  <text x="848" y="67" class="f btn" style="fill:#15803d;">● ライブ同期 ON</text>
+  <text x="24" y="67" class="f lbl">プリセット:</text>
+  <rect x="82" y="51" width="128" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="90" y="67" class="mono val">Factory_QC ▾</text>
+  <rect x="218" y="51" width="124" height="24" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="280" y="67" text-anchor="middle" class="f btn" style="fill:#1d4ed8;">📦 プリセット初期化</text>
+  <rect x="350" y="51" width="76" height="24" rx="4" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="388" y="67" text-anchor="middle" class="f btn" style="fill:#15803d;">＋ 行追加</text>
+  <rect x="432" y="51" width="76" height="24" rx="4" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="470" y="67" text-anchor="middle" class="f btn" style="fill:#b91c1c;">🗑 行削除</text>
+  <rect x="516" y="51" width="102" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="567" y="67" text-anchor="middle" class="f btn">📥 CSVインポート</text>
+  <rect x="624" y="51" width="108" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="678" y="67" text-anchor="middle" class="f btn">📤 CSVエクスポート</text>
+  <rect x="740" y="51" width="104" height="24" rx="4" fill="#fff7ed" stroke="#f97316"/>
+  <text x="792" y="67" text-anchor="middle" class="f btn" style="fill:#c2410c;">⚠ TRUNCATE</text>
+  <rect x="854" y="56" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="857" y="67" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="874" y="67" class="f btn" style="fill:#0f766e;">● ライブ同期</text>
 
   <!-- Left Tree: Virtual Tables -->
   <rect x="24" y="92" width="248" height="472" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
@@ -50,13 +56,6 @@
   <text x="42" y="206" class="mono lbl">🗂 qc_blobs (18行)</text>
   <text x="42" y="232" class="mono lbl">🗂 sensor_logs (1,024行)</text>
   <text x="42" y="258" class="mono lbl">🗂 lot_history (12行)</text>
-  <line x1="34" y1="280" x2="262" y2="280" stroke="#e2e8f0"/>
-  <text x="38" y="302" class="f sec">カラム定義 (qc_inspections)</text>
-  <text x="42" y="324" class="mono lbl">🔑 serial_no    TEXT</text>
-  <text x="42" y="344" class="mono lbl">   part_no      TEXT</text>
-  <text x="42" y="364" class="mono lbl">   volt_measured DOUBLE</text>
-  <text x="42" y="384" class="mono lbl">   judgement    TEXT</text>
-  <text x="42" y="404" class="mono lbl">   audit_sha256 TEXT</text>
 
   <!-- Right Live DataGrid -->
   <rect x="284" y="92" width="672" height="472" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
@@ -92,7 +91,4 @@
   <text x="674" y="203" class="mono val" style="fill:#15803d;">OK</text>
   <text x="762" y="203" class="mono lbl">e3b0c44298fc1c14...</text>
   <line x1="284" y1="214" x2="956" y2="214" stroke="#e2e8f0"/>
-
-  <rect x="296" y="514" width="648" height="36" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
-  <text x="310" y="536" class="f lbl" style="fill:#0f766e;">💡 セルを直接編集すると、稼働中の仮想 DB 応答（Db_Lookup / Db_SelectToRange）へ即座に反映されます。</text>
 </svg>

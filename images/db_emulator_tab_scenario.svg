@@ -24,16 +24,13 @@
   <text x="28" y="32" class="f title">チャネル・インタフェース変換設定 (DbChannelConfigDialog) — Influx_to_DuckDB_Gateway</text>
   <text x="944" y="32" class="f lbl">✕</text>
 
-  <!-- Header Fields -->
+  <!-- Header Fields (2要素のみ: チャネル名 + 自動起動を有効) -->
   <rect x="24" y="54" width="932" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
   <text x="38" y="80" class="f lbl">チャネル名:</text>
-  <rect x="108" y="64" width="210" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="108" y="64" width="320" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
   <text x="116" y="80" class="mono val">Influx_to_DuckDB_Gateway</text>
-  <text x="336" y="80" class="f lbl">動作モード:</text>
-  <rect x="406" y="64" width="260" height="24" rx="4" fill="#ffffff" stroke="#0d9488"/>
-  <text x="414" y="80" class="f val" style="fill:#0f766e;">InfluxToRdbBridge ▾</text>
-  <rect x="688" y="64" width="130" height="24" rx="4" fill="#ecfdf5" stroke="#10b981"/>
-  <text x="702" y="80" class="f btn" style="fill:#047857;">✓ 自動起動を有効</text>
+  <rect x="448" y="64" width="136" height="24" rx="4" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="462" y="80" class="f btn" style="fill:#047857;">✓ 自動起動を有効</text>
 
   <!-- Tab Strip (Tab 4 active) -->
   <rect x="24" y="108" width="166" height="28" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
@@ -61,16 +58,7 @@
   <text x="364" y="234" class="f lbl">（設定範囲: 250 ms 〜 60,000 ms / 250 ms 刻み）</text>
 
   <text x="60" y="274" class="f lbl">稼働中は指定間隔ごとに仮想テーブルへ連番シリアル・現在時刻・揺らぎ測定値（$RANDF$ / $SEQ$）を自動投入します。</text>
-  <text x="60" y="296" class="f lbl">投入されたレコードは「仮想テーブルデータ監視画面（画面 ⑤）」および Excel 側 SELECT クエリから即時参照できます。</text>
-
-  <!-- Scenario Description Card -->
-  <rect x="42" y="340" width="894" height="162" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="60" y="364" class="f sec">動的マクロ ＆ トリガ連動シナリオ例</text>
-  <line x1="42" y1="376" x2="936" y2="376" stroke="#e2e8f0"/>
-  <rect x="60" y="390" width="858" height="94" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="74" y="412" class="mono val" style="fill:#0f766e;">1. 定周期生成 : INSERT INTO qc_results (serial_no, volt, judge, ts) VALUES ('SN-$SEQ:0001$', $RANDF:3.25,3.35$, 'OK', '$NOW$')</text>
-  <text x="74" y="438" class="mono lbl">2. 状態遷移   : 100 件投入ごとに規格外値 (3.95V / 'NG') を混入し、上位監視・アラート発報シーケンスを自動検証</text>
-  <text x="74" y="464" class="mono lbl">3. 永続化連携 : 終了時に JSON / CSV スナップショット保存し、次回テストでも同一データセットから再現可能</text>
+  <text x="60" y="296" class="f lbl">投入されたレコードは「仮想テーブルデータ監視画面（画面 ⑥）」および Excel 側 SELECT クエリから即時参照できます。</text>
 
   <!-- Footer Buttons -->
   <rect x="738" y="538" width="118" height="28" rx="4" fill="#0d9488"/>
