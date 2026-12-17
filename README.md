@@ -259,8 +259,14 @@ DbEmulator.exe run --config factory_mock.demu.xml --access-arch auto --timeout-m
 
 ## 🚀 セットアップ・起動手順
 
+<a href="https://github.com/Monaca-App/DbEmulator/raw/main/Setup/DbEmulator_Setup.zip" title="クリックするとセットアッププログラム一式をダウンロードします">
+  <img src="images/Monaca_app_get.jpg" width="140" alt="プログラム（入手）" />
+</a>
+
+> 上記の **「プログラム（入手）」アイコン** をクリックすると、セットアッププログラム一式（[`DbEmulator_Setup.zip`](https://github.com/Monaca-App/DbEmulator/raw/main/Setup/DbEmulator_Setup.zip)）が直接ダウンロードされます。展開後、`DbEmulator\setup.exe`（または `DbEmulator.Setup.msi`）を実行してください。
+
 ### インストール・起動ステップ
-1. 配布アーカイブ **`DbEmulator_Setup.zip`** を展開し、**`DbEmulator/`** フォルダ内の **`setup.exe`**（または **`DbEmulator.Setup.msi`**）を実行します。
+1. 配布アーカイブ **[`DbEmulator_Setup.zip`](https://github.com/Monaca-App/DbEmulator/raw/main/Setup/DbEmulator_Setup.zip)** を展開し、 **`DbEmulator/`** フォルダ内の **`setup.exe`** （または **`DbEmulator.Setup.msi`** ）を実行します。
    * ※ インストール時は管理者権限（UAC 承認）が必要です（OS カーネルドライバ導入や再起動は不要）。
    * ※ 既定のインストール先は `C:\Program Files (x86)\Monaca_App_Store\Monaca DbEmulator\`（`DbEmulator.exe` ＋ `DbAccessWorker32.exe` / `DbAccessWorker64.exe` 同梱）です。
 2. 10 分間の試用制限を解除して継続利用する場合は、`DbEmulator.License`（および実 DB 連携時は対応する `DBAddIn_<Db>.License`）をライセンスフォルダ（推奨：`%USERPROFILE%\Desktop\Monaca\License\`）へ配置します。
@@ -307,7 +313,44 @@ DbEmulator.exe run --config factory_mock.demu.xml --access-arch auto --timeout-m
 
 ---
 
-## 💳 ライセンス体系・10 分間試用 ＆ 配置手順
+## 💳 ライセンス・購入プラン（DbEmulator）
+
+> [!NOTE]
+> **試用動作およびオンライン決済について**  
+> ライセンス未配置・無効時でも、起動から **10 分間の期間限定版** として全機能を動作確認できます。  
+> 用途や利用期間に合わせて、一括購入（買い切り）またはサブスクリプション（月額・週額）からお選びいただけます。メールアドレスの誤入力によるライセンス不着を防ぐため、 **事前のメールアドレス確認** を行った上で、 **Stripe** による安全なオンライン決済へご案内いたします（表記価格はすべて税別です）。
+
+### 1. 本体ライセンス（`DbEmulator.License`）料金プラン
+
+| プラン | 価格（税別） | お支払い・お申込み |
+| :--- | :---: | :---: |
+| **一括購入（買い切りライセンス）**<br>無期限で永続利用できるライセンスです。 | **¥88,000** | [👉 一括購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_emulator) |
+| **月額サブスクリプション**<br>月単位で利用できる定期プランです。中長期のプロジェクトにおすすめです。 | **¥8,000** / 月 | [👉 月額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_emulator) |
+| **週額サブスクリプション**<br>週単位で手軽に利用できるプランです。短期評価や単発テストにおすすめです。 | **¥2,700** / 週 | [👉 週額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_emulator) |
+
+### 2. バックエンド実 DB 拡張ライセンス（`DBAddIn` と完全共用）
+
+以下の全 9 種の DB プロバイダ拡張は、 **[DBAddIn](https://github.com/Monaca-App/DBAddIn)** 用の各エクステンションライセンスを **追加購入なしでそのまま共用** できます。
+
+| 対象データベース（エクステンション） | 対応ライセンスファイル | 価格プラン（一括 / 月額 / 週額・税別） | お申込み |
+| :--- | :--- | :---: | :---: |
+| **[DBAddIn_SQLite](https://github.com/Monaca-App/DBAddIn_SQLite)** | `DBAddIn_SQLite.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_sqlite) |
+| **[DBAddIn_Access](https://github.com/Monaca-App/DBAddIn_Access)** | `DBAddIn_Access.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_access) |
+| **[DBAddIn_ODBC](https://github.com/Monaca-App/DBAddIn_ODBC)** | `DBAddIn_ODBC.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_odbc) |
+| **[DBAddIn_SqlServer](https://github.com/Monaca-App/DBAddIn_SqlServer)** | `DBAddIn_SqlServer.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_sqlserver) |
+| **[DBAddIn_PostgreSQL](https://github.com/Monaca-App/DBAddIn_PostgreSQL)** | `DBAddIn_PostgreSQL.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_postgresql) |
+| **[DBAddIn_MySQL](https://github.com/Monaca-App/DBAddIn_MySQL)** | `DBAddIn_MySQL.License` | **¥32,000** / ¥3,000 / ¥1,000 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_mysql) |
+| **[DBAddIn_Oracle](https://github.com/Monaca-App/DBAddIn_Oracle)** | `DBAddIn_Oracle.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_oracle) |
+| **[DBAddIn_DuckDB](https://github.com/Monaca-App/DBAddIn_DuckDB)** | `DBAddIn_DuckDB.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_duckdb) |
+| **[DBAddIn_InfluxDB](https://github.com/Monaca-App/DBAddIn_InfluxDB)** | `DBAddIn_InfluxDB.License` | **¥49,000** / ¥4,400 / ¥1,500 | [👉 購入手続きへ](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=db_influxdb) |
+
+### 📋 ご購入・ライセンス発行の流れ
+1. **メールアドレス確認**: お申込みリンクから、ライセンスファイルを受信するメールアドレスを入力して送信します。
+2. **決済案内メールの受信**: 送信用メールアドレス **「sales@monaca-app-store.com」** より決済リンクのご案内メールが即時届きます。
+3. **Stripe 決済**: ご希望プランのボタンをクリックし、カード情報とともにご利用 PC の **「PC名」** および **「ユーザー名」** を入力して決済を完了します。
+4. **ライセンス自動配信・配置**: 届いた暗号署名入りライセンスファイル（`DbEmulator.License` 等）を `%USERPROFILE%\Desktop\Monaca\License\` へ配置して起動すると制限が解除されます。
+
+* ※ サブスクリプションプランは自動更新しません。更新時は再度申し込んでください。
 
 > [!IMPORTANT]
 > **1 ユーザー（OS ユーザー名判定・PC 間移動可）ライセンス ＆ `DBAddIn` 拡張との完全共用**  

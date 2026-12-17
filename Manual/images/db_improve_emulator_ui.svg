@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #334155; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .tag { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="940" height="460" fill="#eef2f6"/>
+  <rect x="16" y="14" width="908" height="432" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <path d="M24,14 H916 A8,8 0 0 1 924,22 V44 H16 V22 A8,8 0 0 1 24,14 Z" fill="#fef3c7"/>
+  <line x1="16" y1="44" x2="944" y2="44" stroke="#f59e0b"/>
+  <text x="32" y="33" class="f title">DbEmulator 改善イメージ — 統合設定・ワンクリック障害テスト・仮想テーブル＋SQL 一体画面（D-3 / D-4 解消）</text>
+
+  <!-- Quick Fault Bar -->
+  <rect x="28" y="56" width="884" height="42" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="42" y="81" class="f sec" style="fill:#92400e;">ワンクリック模擬バー:</text>
+  <rect x="184" y="63" width="118" height="28" rx="5" fill="#16a34a"/>
+  <text x="243" y="81" text-anchor="middle" class="f tag">▶ 稼働中 (PG:5432)</text>
+  <rect x="310" y="63" width="148" height="28" rx="5" fill="#0284c7"/>
+  <text x="384" y="81" text-anchor="middle" class="f tag">📋 接続情報をコピー</text>
+  <rect x="466" y="63" width="144" height="28" rx="5" fill="#dc2626"/>
+  <text x="538" y="81" text-anchor="middle" class="f tag">⚡ 障害注入 ON/OFF</text>
+  <rect x="618" y="63" width="282" height="28" rx="5" fill="#ffffff" stroke="#fb923c"/>
+  <text x="759" y="81" text-anchor="middle" class="f val" style="font-size:10px;fill:#9a3412;">プリセット: [接続断] [遅延 3s] [デッドロック] [書込拒否]</text>
+
+  <!-- Left: 2-Stage Unified Channel/Endpoint Dialog (D-3) -->
+  <rect x="28" y="110" width="430" height="296" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="42" y="132" class="f sec">① かんたん模擬 DB 設定（D-3: 2画面を1画面統合）</text>
+  <line x1="28" y1="140" x2="458" y2="140" stroke="#e2e8f0"/>
+
+  <text x="42" y="164" class="f lbl">模擬 DB エンジン:</text>
+  <rect x="164" y="149" width="276" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="174" y="164" class="f val">PostgreSQL ワイヤプロトコル (5432)  ▼</text>
+
+  <text x="42" y="194" class="f lbl">初期プリセット表:</text>
+  <rect x="164" y="179" width="276" height="22" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="174" y="194" class="f val">MES_LotTracking（製造ロット品質表）  ▼</text>
+
+  <text x="42" y="224" class="f lbl">注入する障害:</text>
+  <rect x="164" y="209" width="276" height="22" rx="4" fill="#fef2f2" stroke="#f87171"/>
+  <text x="174" y="224" class="f val" style="fill:#b91c1c;">タイムアウト遅延（退避キューテスト用）  ▼</text>
+
+  <!-- Stage 2 Collapsible -->
+  <rect x="42" y="244" width="400" height="106" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,2"/>
+  <text x="54" y="262" class="f val" style="font-size:10.5px;fill:#4338ca;">▶ ② 詳細設定（展開で微調整）</text>
+  <text x="54" y="280" class="f" style="font-size:9.8px;fill:#334155;">• 動作モード: 仮想インメモリ / 透過プロキシ / 方言ブリッジ</text>
+  <text x="54" y="298" class="f" style="font-size:9.8px;fill:#334155;">• 遅延ジッタ (Min/Max ms)  • 障害発生確率 (%) / 毎 N 回</text>
+  <text x="54" y="316" class="f" style="font-size:9.8px;fill:#334155;">• 定期自動 INSERT タイマー  • 32/64bit ODBC ワーカー委譲</text>
+  <text x="54" y="334" class="f" style="font-size:9.8px;fill:#334155;">• 推奨デフォルトへ戻すボタン</text>
+
+  <rect x="42" y="360" width="400" height="34" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="54" y="381" class="f val" style="font-size:10.5px;fill:#065f46;">✓ 起動時に DBAddIn 側へ稼働中ポート情報を自動通知（手入力ゼロ）</text>
+
+  <!-- Right: Unified Virtual Table + Interactive SQL Console (D-4) -->
+  <rect x="472" y="110" width="440" height="296" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="486" y="132" class="f sec">仮想テーブル確認 ＆ SQL 対話（D-4: 2画面を一体タブ化）</text>
+  <line x1="472" y1="140" x2="912" y2="140" stroke="#e2e8f0"/>
+
+  <rect x="486" y="148" width="412" height="128" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="486" y="148" width="412" height="22" fill="#e2e8f0"/>
+  <text x="496" y="163" class="mono val">lot_id        | judge | value  | updated_at</text>
+  <text x="496" y="185" class="mono lbl">LOT-2026-001  | OK    | 12.34  | 17:20:01</text>
+  <rect x="487" y="192" width="410" height="22" fill="#fee2e2"/>
+  <text x="496" y="207" class="mono val" style="fill:#b91c1c;">LOT-2026-002  | NG    | 18.90  | 17:20:05</text>
+  <text x="496" y="229" class="mono lbl">LOT-2026-003  | OK    | 12.41  | 17:20:09</text>
+  <text x="496" y="253" class="f" style="font-size:9.5px;fill:#64748b;">※ DBAddIn から INSERT された行をリアルタイム自動ハイライト表示</text>
+
+  <rect x="486" y="286" width="412" height="64" rx="4" fill="#0f172a"/>
+  <text x="498" y="304" class="mono" style="font-size:10px;fill:#7dd3fc;">[SQL監視] 17:20:09 INSERT INTO mes_lot_results ... -> 1 row (2ms)</text>
+  <text x="498" y="322" class="mono" style="font-size:10px;fill:#fca5a5;">[障害注入] 17:20:12 TIMEOUT 3000ms ➔ DBAddIn 退避キュー動作確認 OK</text>
+  <text x="498" y="340" class="mono" style="font-size:10px;fill:#a7f3d0;">[再送成功] 17:20:18 退避キュー 1 件を受信・反映完了</text>
+
+  <rect x="486" y="360" width="200" height="32" rx="5" fill="#0284c7"/>
+  <text x="586" y="380" text-anchor="middle" class="f tag">▶ テーブル初期化 (リセット)</text>
+  <rect x="696" y="360" width="202" height="32" rx="5" fill="#ffffff" stroke="#64748b"/>
+  <text x="797" y="380" text-anchor="middle" class="f val">SQL テスト実行</text>
+
+  <!-- Status -->
+  <path d="M16,418 H924 V438 A8,8 0 0 1 916,446 H24 A8,8 0 0 1 16,438 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="418" x2="924" y2="418" stroke="#cbd5e1"/>
+  <text x="28" y="436" class="f lbl">稼働エンドポイント: 1  |  総クエリ: 142  |  障害注入: ON (遅延 3000ms)</text>
+</svg>
