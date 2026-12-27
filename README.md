@@ -21,7 +21,7 @@ Excel データベース連携アドイン **[DBAddIn](https://github.com/Monaca
 
 > [!NOTE]
 > **公開ステータスおよび詳細マニュアルのご案内**  
-> 本ツールは **Active (v1.0)** 製品です。全 7 画面の詳細操作・インタフェース変換ルール・障害注入・Access 相互ブリッジ・CLI 実行手順については **[DbEmulator 操作説明書](./Manual/DbEmulator操作説明書.Md)** 、内部仕様の詳細は **DbEmulator設計仕様書.Md** をご参照ください。
+> 本ツールは **Active (v1.0)** 製品です。全 7 画面の詳細操作・インタフェース変換ルール・障害注入・Access 相互ブリッジ・CLI 実行手順については **[DbEmulator 操作説明書](./Manual/DbEmulator操作説明書.Md)** をご参照ください。
 
 > [!IMPORTANT]
 > ### 💡 本製品最大の設計思想・特長
